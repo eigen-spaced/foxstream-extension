@@ -1,0 +1,48 @@
+{
+  "data": {
+    "tweetResult": {
+      "result": {
+        "core": {
+          "user_results": {
+            "result": {
+              "legacy": {
+                "screen_name": "testuser"
+              }
+            }
+          }
+        },
+        "legacy": {
+          "full_text": "Check out this video!",
+          "extended_entities": {
+            "media": [
+              {
+                "type": "video",
+                "media_url_https": "https://pbs.twimg.com/ext_tw_video_thumb/567972074346807296/pu/img/thumb.jpg",
+                "video_info": {
+                  "aspect_ratio": [16, 9],
+                  "duration_millis": 30000,
+                  "variants": [
+                    {
+                      "bitrate": 832000,
+                      "content_type": "video/mp4",
+                      "url": "https://video.twimg.com/ext_tw_video/567972074346807296/pu/vid/640x360/abc123.mp4"
+                    },
+                    {
+                      "content_type": "application/x-mpegURL",
+                      "url": "https://video.twimg.com/ext_tw_video/567972074346807296/pu/pl/master.m3u8?tag=14"
+                    },
+                    {
+                      "bitrate": 2176000,
+                      "content_type": "video/mp4",
+                      "url": "https://video.twimg.com/ext_tw_video/567972074346807296/pu/vid/1280x720/def456.mp4"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
