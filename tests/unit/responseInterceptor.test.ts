@@ -2,10 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import {
-  isTwitterApi,
   extractTwitterVideos,
   extractM3u8UrlsFromJson,
-} from '@/background/responseInterceptor';
+  twitterHandler,
+} from '@/background/platforms/twitter';
+
+function isTwitterApi(url: string): boolean {
+  return twitterHandler.responseInterceptor!.apiMatchPatterns.some((p) => p.test(url));
+}
 
 function loadFixture(name: string): string {
   return readFileSync(resolve(__dirname, '../fixtures', name), 'utf-8');

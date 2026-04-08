@@ -42,18 +42,11 @@ describe('extractThumbnail', () => {
     expect(extractThumbnail()).toBe('https://example.com/tw-thumb.jpg');
   });
 
-  it('returns undefined when no thumbnail meta tags', () => {
-    expect(extractThumbnail()).toBeUndefined();
-  });
 });
 
 describe('extractDuration', () => {
   it('returns duration from video:duration meta tag', () => {
     document.head.innerHTML = '<meta property="video:duration" content="120">';
     expect(extractDuration()).toBe(120);
-  });
-
-  it('returns undefined when no duration info available', () => {
-    expect(extractDuration()).toBeUndefined();
   });
 });

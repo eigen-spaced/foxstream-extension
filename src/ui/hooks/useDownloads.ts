@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import browser from 'webextension-polyfill';
-import type { DownloadInfo } from '@/types';
+import type { DownloadInfo, OutputFormat } from '@/types';
 
 /**
  * Tracks download state for all videos.
@@ -11,7 +11,7 @@ import type { DownloadInfo } from '@/types';
 export function useDownloads(): {
   downloads: Map<string, DownloadInfo>;
   handleDownloadUpdate: (download: DownloadInfo) => void;
-  startDownload: (videoId: string, video: unknown, selectedQuality: string) => void;
+  startDownload: (videoId: string, video: unknown, selectedQuality: string, outputFormat: OutputFormat) => void;
   cancelDownload: (downloadId: string) => void;
 } {
   const [downloads, setDownloads] = useState<Map<string, DownloadInfo>>(new Map());
@@ -41,9 +41,9 @@ export function useDownloads(): {
     });
   }, []);
 
-  const start = useCallback((videoId: string, video: unknown, selectedQuality: string) => {
+  const start = useCallback((videoId: string, video: unknown, selectedQuality: string, outputFormat: OutputFormat) => {
     browser.runtime
-      .sendMessage({ type: 'DOWNLOAD_VIDEO', video, selectedQuality })
+      .sendMessage({ type: 'DOWNLOAD_VIDEO', video, selectedQuality, outputFormat })
       .then((response: unknown) => {
         const r = response as { type?: string; download?: DownloadInfo } | undefined;
         if (r?.type === 'DOWNLOAD_UPDATE' && r.download) {

@@ -111,7 +111,7 @@ function Popup() {
                 video={video}
                 bridgeStatus={bridgeStatus}
                 download={downloads.get(video.id)}
-                onDownload={(quality) => startDownload(video.id, video, quality)}
+                onDownload={(quality, format) => startDownload(video.id, video, quality, format)}
                 onCancel={(downloadId) => cancelDownload(downloadId)}
               />
             ))}

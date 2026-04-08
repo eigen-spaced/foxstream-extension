@@ -4,6 +4,7 @@ import type {
   DetectedVideo,
   DownloadInfo,
   DownloadStatus,
+  OutputFormat,
 } from '@/types';
 
 const downloads = new Map<string, DownloadInfo>();
@@ -62,7 +63,7 @@ onBridgeMessage(handleBridgeMessage);
 /**
  * Start a download for a detected video.
  */
-export function startDownload(video: DetectedVideo, selectedQuality: string): DownloadInfo {
+export function startDownload(video: DetectedVideo, selectedQuality: string, outputFormat: OutputFormat = 'mp4'): DownloadInfo {
   const downloadId = crypto.randomUUID();
 
   // Always send the master playlist URL — the bridge handles quality selection
@@ -90,6 +91,7 @@ export function startDownload(video: DetectedVideo, selectedQuality: string): Do
     durationSeconds: video.durationSeconds,
     qualities: video.qualities,
     selectedQuality,
+    outputFormat,
     contentLength: video.contentLength,
   });
 

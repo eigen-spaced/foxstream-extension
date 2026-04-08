@@ -125,7 +125,8 @@ browser.runtime.onMessage.addListener(
       if (m.type === 'DOWNLOAD_VIDEO' && 'video' in m && 'selectedQuality' in m) {
         const info = startDownload(
           m.video as import('@/types').DetectedVideo,
-          m.selectedQuality as string
+          m.selectedQuality as string,
+          (m.outputFormat as import('@/types').OutputFormat) ?? 'mp4'
         );
         sendResponse({ type: 'DOWNLOAD_UPDATE', download: info });
       }

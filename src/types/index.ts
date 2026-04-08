@@ -2,6 +2,7 @@ export type StreamType = 'hls' | 'mp4' | 'webm' | 'mov' | 'unknown';
 export type StreamStructure = 'muxed' | 'demuxed' | 'unknown';
 export type DetectionMethod = 'url-sniff' | 'response-body' | 'content-script';
 export type Platform = 'twitter' | 'reddit' | 'twitch' | 'youtube' | 'generic';
+export type OutputFormat = 'mp4' | 'webm' | 'mov';
 
 export interface QualityVariant {
   label: string;
@@ -78,7 +79,7 @@ export type ExtensionMessage =
   | { type: 'GET_PAGE_METADATA' }
   | { type: 'CHECK_BRIDGE' }
   | { type: 'BRIDGE_STATUS'; status: BridgeStatus }
-  | { type: 'DOWNLOAD_VIDEO'; video: DetectedVideo; selectedQuality: string }
+  | { type: 'DOWNLOAD_VIDEO'; video: DetectedVideo; selectedQuality: string; outputFormat: OutputFormat }
   | { type: 'CANCEL_DOWNLOAD'; downloadId: string }
   | { type: 'GET_DOWNLOADS' }
   | { type: 'DOWNLOAD_UPDATE'; download: DownloadInfo }

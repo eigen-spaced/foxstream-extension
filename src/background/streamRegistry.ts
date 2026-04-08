@@ -1,6 +1,7 @@
 import browser from 'webextension-polyfill';
 import type { DetectedVideo, Platform, StreamType } from '@/types';
 import { inferStreamType, extractVideoFingerprint, type HttpMediaInfo } from './urlSniffer';
+import { platformHandlers } from './platforms';
 
 const registry = new Map<number, Map<string, DetectedVideo>>();
 const fingerprintIndex = new Map<number, Map<string, string>>();
@@ -15,10 +16,9 @@ export function updateBadge(tabId: number, count: number): void {
 }
 
 export function detectPlatform(url: string): Platform {
-  if (/twitter\.com|x\.com/i.test(url)) return 'twitter';
-  if (/reddit\.com/i.test(url)) return 'reddit';
-  if (/twitch\.tv/i.test(url)) return 'twitch';
-  if (/youtube\.com|youtu\.be/i.test(url)) return 'youtube';
+  for (const handler of platformHandlers) {
+    if (handler.matchesTabUrl(url)) return handler.name;
+  }
   return 'generic';
 }
 

@@ -1,8 +1,10 @@
 import browser from 'webextension-polyfill';
-import type { DetectedVideo, BridgeStatus, DownloadInfo } from '@/types';
+import type { DetectedVideo, BridgeStatus, DownloadInfo, OutputFormat } from '@/types';
 import { QualityBadge } from './QualityBadge';
 import { VideoCardSkeleton } from './VideoCardSkeleton';
 import { useState } from 'react';
+
+const OUTPUT_FORMATS: OutputFormat[] = ['mp4', 'webm', 'mov'];
 
 function formatDuration(seconds?: number): string {
   if (seconds === undefined) return '--:--';
@@ -38,7 +40,7 @@ interface VideoCardProps {
   video: DetectedVideo;
   bridgeStatus: BridgeStatus;
   download?: DownloadInfo;
-  onDownload: (selectedQuality: string) => void;
+  onDownload: (selectedQuality: string, outputFormat: OutputFormat) => void;
   onCancel: (downloadId: string) => void;
 }
 
@@ -48,6 +50,7 @@ export function VideoCard({ video, bridgeStatus, download, onDownload, onCancel 
   const [selectedQuality, setSelectedQuality] = useState(
     video.defaultQuality ?? video.qualities[0]?.label ?? ''
   );
+  const [selectedFormat, setSelectedFormat] = useState<OutputFormat>('mp4');
 
   if (video.metadataStatus === 'pending') {
     return <VideoCardSkeleton />;
@@ -69,7 +72,7 @@ export function VideoCard({ video, bridgeStatus, download, onDownload, onCancel 
   }
 
   function handleDownload() {
-    onDownload(selectedQuality);
+    onDownload(selectedQuality, selectedFormat);
   }
 
   function handleGetBridge() {
@@ -149,6 +152,20 @@ export function VideoCard({ video, bridgeStatus, download, onDownload, onCancel 
               {video.qualities.map((q) => (
                 <option key={q.label} value={q.label}>
                   {q.label}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {!isActive && bridgeStatus === 'connected' && (
+            <select
+              value={selectedFormat}
+              onChange={(e) => setSelectedFormat(e.target.value as OutputFormat)}
+              className="text-[10px] px-1 py-0 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 h-5"
+            >
+              {OUTPUT_FORMATS.map((f) => (
+                <option key={f} value={f}>
+                  .{f}
                 </option>
               ))}
             </select>

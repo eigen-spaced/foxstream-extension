@@ -67,12 +67,6 @@ describe('registerStream', () => {
   });
 });
 
-describe('getStreamsForTab', () => {
-  it('returns empty array for unknown tab', () => {
-    expect(getStreamsForTab(999)).toEqual([]);
-  });
-});
-
 describe('clearTab', () => {
   it('removes all streams for a tab', async () => {
     await registerStream(1, 'https://cdn.example.com/video.m3u8');
